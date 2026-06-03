@@ -16,5 +16,12 @@
 -callback on_init(writer | acceptor, pid(), osiris_log:config()) ->
     osiris_log:config().
 
+%% The map holds the log's `name', `dir', `counter', `shared' and current
+%% `epoch'.
 -callback on_retention_updated([osiris:retention_spec()], map()) ->
     [osiris:retention_spec()].
+
+-callback on_retention_evaluated(counters:counters_ref(), map()) ->
+    ok.
+
+-optional_callbacks([on_retention_evaluated/2]).
